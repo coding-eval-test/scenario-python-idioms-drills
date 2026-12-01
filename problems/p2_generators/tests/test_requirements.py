@@ -45,7 +45,7 @@ def test_only_keeps_one_level_and_reads_no_further_than_it_must():
 
 
 def test_batched_groups_items_and_keeps_a_short_last_batch():
-    assert list(batched(range(7), 3)) == [[0, 1, 2], [3, 4, 5], [6]]
+    assert list(islice(batched(range(7), 3), 10)) == [[0, 1, 2], [3, 4, 5], [6]]
 
 
 def test_batched_takes_one_batch_at_a_time():
@@ -57,7 +57,7 @@ def test_batched_takes_one_batch_at_a_time():
 
 def test_batched_rejects_a_size_below_one():
     with pytest.raises(ValueError):
-        list(batched([1, 2, 3], 0))
+        list(islice(batched([1, 2, 3], 0), 10))
 
 
 def test_running_total_yields_each_partial_sum_as_it_goes():

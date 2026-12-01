@@ -8,7 +8,7 @@ import pytest
 
 def pytest_configure(config):
     pytest.exit(
-        "Run pytest from inside a problem folder (for example: cd problems/p1_custom_exceptions), "
+        "Run pytest from inside a problem folder (for example: cd problems/p1_decorators), "
         "or run ./scripts/check.sh (scripts\\check.ps1 on Windows) from here to check every problem.",
         returncode=4,
     )

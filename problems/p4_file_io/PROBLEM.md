@@ -15,8 +15,8 @@ with a header line, `region,amount`, followed by one sale per line.
 Every `path` argument may be a `pathlib.Path` or a plain string. Every file is read
 and written as UTF-8, whatever the default of the machine the code runs on.
 
-1. `read_sales(path)` returns the sales as a list of `(region, amount)` pairs, in file
-   order, with `amount` as an `int`. The header line is not part of the result.
+1. `read_sales(path)` returns the sales as a list of `(region, amount)` tuples, in
+   file order, with `amount` as an `int`. The header line is not part of the result.
    - A file that does not exist raises `FileNotFoundError`.
    - A line that does not have exactly two fields, or whose amount is not a whole
      number, raises `RowError`.

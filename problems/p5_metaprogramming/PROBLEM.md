@@ -25,17 +25,19 @@ needs. `models/meta.py` holds placeholders for four of them.
      `class CsvExporter(Exporter, key="csv"):`. It is then recorded in its family's
      `registry` under that key, with no other step.
    - A class in the family with no key is not recorded. Classes below it can be.
-   - Using a key that its family has already recorded raises `ValueError`.
+   - Using a key that its family has already recorded raises `ValueError`, and the
+     class is not recorded.
 3. `Proxy(target)` stands in for `target`.
    - Reading an attribute the proxy does not have itself returns `target`'s attribute
      of that name. Methods of `target` can be called through the proxy this way.
    - `proxy.forwarded` is a list of the names passed on to `target` so far, in order.
    - A name `target` does not have either raises `AttributeError` and is not added to
      `forwarded`.
-4. `auto_repr` is used as `@auto_repr` on a class. It gives the class a text form
-   built from the fields the class annotates, in the order they are annotated:
-   `Point(x=1, y=2, label='home')`. Attributes that are not annotated are left out.
-   The decorated class is still the same class, with the same name.
+4. `auto_repr` is used as `@auto_repr` on a class. From then on, `repr()` of an
+   object of that class is built from the fields the class annotates, in the order
+   they are annotated: `Point(x=1, y=2, label='home')`. Attributes that are not
+   annotated are left out. The decorated class is still the same class, with the
+   same name.
 5. Everything in `models/records.py` must keep working, unchanged.
 
 ## Example
@@ -47,7 +49,7 @@ class Exporter(Registered):
 class CsvExporter(Exporter, key="csv"):
     pass
 
-print(Exporter.registry)       # {'csv': <class 'CsvExporter'>}
+print(Exporter.registry)       # {'csv': CsvExporter}
 
 @auto_repr
 class Item:
@@ -59,7 +61,7 @@ class Item:
         self.name = name
         self.price = price
 
-print(Item("Lamp", 25))        # Item(name='Lamp', price=25)
+print(repr(Item("Lamp", 25)))  # Item(name='Lamp', price=25)
 Item("Lamp", 0)                # ValueError: price must be positive
 ```
 
