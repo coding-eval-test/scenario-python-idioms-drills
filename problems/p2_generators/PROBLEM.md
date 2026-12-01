@@ -16,9 +16,9 @@ Every function below hands its results back one at a time. It takes nothing from
 input until a result is asked for, and then takes only as much input as it needs to
 produce that one result. The tests measure this by counting what was taken.
 
-1. `parse(lines)` produces a `(level, message)` pair for each line. Lines that are
+1. `parse(lines)` produces a `(level, message)` tuple for each line. Lines that are
    empty or only whitespace are left out, and whitespace around a line is ignored.
-2. `only(entries, level)` produces the `(level, message)` pairs whose level is `level`.
+2. `only(entries, level)` produces the `(level, message)` tuples whose level is `level`.
 3. `batched(items, size)` produces lists of `size` items each. The last list holds
    whatever is left over and may be shorter. A `size` below `1` raises `ValueError`.
 4. `running_total(numbers)` produces the sum so far after each number: `5, 3, 10`

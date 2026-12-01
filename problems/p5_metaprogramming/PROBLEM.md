@@ -49,7 +49,7 @@ class Exporter(Registered):
 class CsvExporter(Exporter, key="csv"):
     pass
 
-print(Exporter.registry)       # {'csv': CsvExporter}
+print(Exporter.registry)       # {'csv': <class '__main__.CsvExporter'>}
 
 @auto_repr
 class Item:

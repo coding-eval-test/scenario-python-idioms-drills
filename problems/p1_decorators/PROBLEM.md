@@ -1,6 +1,6 @@
 # P1 — Decorators
 
-**Suggested time:** 20 minutes · **Worth:** 20 points
+**Suggested time:** 15 minutes · **Worth:** 20 points
 
 ## Context
 
